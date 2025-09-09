@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Earth</title>
+     <!--daisyui cdn-->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+    <!--tailwind cdn-->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <header class="flex md:flex-row flex-col">
+  <div class="navbar bg-green-600 shadow-sm">
+   <div class="navbar-start">
+    <div class="dropdown">
+      <div tabindex="0" role="button" class="btn btn-ghost lg:hidden">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" /> </svg>
+      </div>
+      <ul
+        tabindex="0"
+        class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
+        <li><a>Item 1</a></li>
+        <li>
+          <a>Parent</a>
+          <ul class="p-2">
+            <li><a>Submenu 1</a></li>
+            <li><a>Submenu 2</a></li>
+
+          </ul>
+        </li>
+        <li><a>Item 3</a></li>
+      </ul>
+    </div>
+    <a class="text-white font-bold">Green Earth</a>
+  </div>
+  <div class="navbar-center hidden lg:flex">
+    <ul class="menu menu-horizontal px-1 text-white">
+      <li><a>About</a></li>
+      <li>
+        <details>
+          <summary>Gallery</summary>
+          <ul class="p-2">
+            <li><a>Submenu 1</a></li>
+            <li><a>Submenu 2</a></li>
+          </ul>
+        </details>
+      </li>
+      <li><a>Plant a Tree</a></li>
+    </ul>
+  </div>
+  <div class="navbar-end">
+    <a class="btn bg-yellow-500 text-green-700 rounded-xl">Plant a Tree</a>
+  </div>
+ </div>
+</header>
+<!--hero section-->
+<section class="hero-section bg-green-100">
+    <div class="hero-content flex-col lg:flex-row-reverse ">
+      <img
+        src="./assets/hero-leaf2.png"
+        class="max-w-sm rounded-lg items-end"
+       />
+      <div class="">
+        <h1 class="text-5xl font-bold">Plant a Tree, Grow a Future</h1>
+          <p class="py-6">
+          Join our mission to plant 1 million trees and make the Earth greener for future<br/>
+          generations.
+          </p>
+        <button class="btn bg-yellow-500 text-green-700 rounded-xl ">Get Started</button>
+      </div>
+       <div class="left-div">
+         <img src="./assets/hero-leaf1.png" class="max-w-sm rounded-lg " alt="">
+      </div>
+    </div>
+</section>
+<main class="bg-green-50">
+  <section id="banner" class=""></section>
+  <section id="treecontainer" class="w-12/13 mx-auto py-10 grid grid-cols-12 gap-8">
+    <div id="categoriesContainer" class="col-span-2">
+       <div class="">
+        <h1  class=" text-2xl font-bold mb-2">Categories</h1>
+        <div id="Categories" class="">
+            <ul  id="plantsContainer"class="font-bold ">
+              <li id="allplants" class="hover:bg-green-700 ">All Trees</li>
+           
+           </ul>
+        </div>
+
+       </div>
+    </div>
+    <section id="card-box" class="md:col-span-8 ">
+        <h1 class="text-2xl font-bold mb-5">Choose Your Trees</h1>
+       <div id="treeContainer" class="cart grid md:grid-cols-3 grid-cols-1 gap-5">
+           
+           <!-- <div class="tree-items grid grid-cols-3 gap-5 "> -->
+              <div class="card bg-base-100  md:grid-cols-1 shadow-sm ">
+                  <figure class=" bg-gray-200 m-5 rounded-xl">
+                    <img src="" alt="" class="rounded-xl py-5" />
+                  </figure>
+                    <div id="tree card" class="card-body items-center text-center">
+                      <h2 id="tree" class="card-title">Mango Tree</h2>
+                        <p>A fast-growing tropical tree that produces delicious,<br/>
+                           juicy mangoes during summer. Its dense green</p>
+                        <div class="flex gap-30">
+                        <p class="bg-green-200 rounded-2xl">fruit Tree</p>
+                         <span class="font-bold"><i class="fa-solid fa-bangladeshi-taka-sign"></i>500</span>
+                        </div>
+                   </div>
+                      <div class="m-5">
+                        <button class="btn bg-green-700 text-white btn-block rounded-3xl"> Add to Cart </button>
+                      </div>
+              </div>
+               <div class="card bg-base-100  shadow-sm">
+                  <figure class=" bg-gray-200 m-5 rounded-xl">
+                    <img
+                      src=""
+                       alt=""
+                       class="rounded-xl py-5" />
+                  </figure>
+                    <div class="card-body items-center text-center">
+                      <h2 class="card-title">Mango Tree</h2>
+                        <p>A fast-growing tropical tree that produces delicious,<br/>
+                           juicy mangoes during summer. Its dense green</p>
+                       <div class="flex gap-30">
+                         <p class="bg-green-200 rounded-2xl">fruit Tree</p>
+                         <span class="font-bold"><i class="fa-solid fa-bangladeshi-taka-sign"></i>500</span>
+                       </div>
+                   </div>
+                      <div class="m-5">
+                        <button id="cardbutton" class="btn bg-green-700 text-white btn-block rounded-3xl"> Add to Cart </button>
+                      </div>
+              </div>
+               <div class="card bg-base-100  shadow-sm">
+                  <figure class=" bg-gray-200 m-5 rounded-xl">
+                    <img
+                      src=""
+                       alt=""
+                       class="rounded-xl py-5" />
+                  </figure>
+                    <div class="card-body items-center text-center">
+                      <h2 class="card-title">Mango Tree</h2>
+                        <p>A fast-growing tropical tree that produces delicious,<br/>
+                           juicy mangoes during summer. Its dense green</p>
+                        <div class="flex gap-30">
+                        <p class="bg-green-200 rounded-2xl">fruit Tree</p>
+                        <span class="font-bold"><i class="fa-solid fa-bangladeshi-taka-sign"></i>500</span>
+                        </div>
+                   </div>
+                      <div class="m-5">
+                        <button class="btn bg-green-700 text-white btn-block rounded-3xl"> Add to Cart </button>
+                      </div>
+              </div>
+              <div class="card bg-base-100  shadow-sm">
+                  <figure class=" bg-gray-200 m-5 rounded-xl">
+                    <img
+                      src=""
+                       alt=""
+                       class="rounded-xl py-5" />
+                  </figure>
+                    <div class="card-body items-center text-center">
+                      <h2 class="card-title">Mango Tree</h2>
+                        <p>A fast-growing tropical tree that produces delicious,<br/>
+                           juicy mangoes during summer. Its dense green</p>
+                        <div class="flex gap-30">
+                          <p class="bg-green-200 rounded-2xl">fruit Tree</p>
+                        <span class="font-bold"><i class="fa-solid fa-bangladeshi-taka-sign"></i>500</span>
+                        </div>
+                   </div>
+                      <div class="m-5">
+                        <button class="btn bg-green-700 text-white btn-block rounded-3xl"> Add to Cart </button>
+                      </div>
+              </div>
+               <div class="card bg-base-100  shadow-sm">
+                  <figure class=" bg-gray-200 m-5 rounded-xl">
+                    <img
+                      src=""
+                       alt=""
+                       class="rounded-xl py-5" />
+                  </figure>
+                    <div class="card-body items-center text-center">
+                      <h2 class="card-title">Mango Tree</h2>
+                        <p>A fast-growing tropical tree that produces delicious,<br/>
+                           juicy mangoes during summer. Its dense green</p>
+                        <div class="flex gap-30">
+                          <p class="bg-green-200 rounded-2xl">fruit Tree</p>
+                        <span class="font-bold"><i class="fa-solid fa-bangladeshi-taka-sign"></i>500</span>
+                        </div>
+                   </div>
+                      <div class="m-5">
+                        <button class="btn bg-green-700 text-white btn-block rounded-3xl"> Add to Cart </button>
+                      </div>
+              </div>
+               <div class="card bg-base-100  shadow-sm">
+                  <figure class=" bg-gray-200 m-5 rounded-xl">
+                    <img
+                      src=""
+                       alt=""
+                       class="rounded-xl py-5" />
+                  </figure>
+                    <div class="card-body items-center text-center">
+                      <h2 class="card-title">Mango Tree</h2>
+                        <p>A fast-growing tropical tree that produces delicious,<br/>
+                           juicy mangoes during summer. Its dense green</p>
+                        <div class="flex gap-30">
+                          <p class="bg-green-200 rounded-2xl">fruit Tree</p>
+                        <span class="font-bold"><i class="fa-solid fa-bangladeshi-taka-sign"></i>500</span>
+                        </div>
+                   </div>
+                      <div class="m-5">
+                        <button class="btn bg-green-700 text-white btn-block rounded-3xl"> Add to Cart </button>
+                      </div>
+              </div>
+           <!-- </div> -->
+ 
+        </div>
+    </section>
+    <div id="yourcartContainer" class="col-span-2 bg-white">
+      <div class=" p-5 rounded">
+        <h1 class="font-bold mb-5">Your Cart</h1>
+      </div>
+    </div>
+  </section>
+</main>
+<section class="">
+  <div class="bg-green-50 text-center">
+         <h1 class="font-bold text-2xl
+         ">About the Campaign</h1>
+     </div>
+   <div class="hero bg-green-50 min-">
+      
+  <div class="hero-content flex-col lg:flex-row">
+   
+    <img
+      src="./assets/about.png"
+      class="max-w-sm rounded-lg shadow-2xl"
+      />
+    <div>
+      <p class="py-6">
+        Green Earth is a global tree plantation initiative dedicated to fighting <br/>
+         climate change. Since our start, weve planted over 500,000 trees<br/>
+          worldwide. By joining our campaign, you help restore forests, create<br/>
+           habitats for wildlife, and combat global warming.
+      </p>
+      <ul>
+        <li>Restoration of natural habitats</li>
+        <li>Improvement of air quality</li>
+        <li>Support for local communities</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+<section class=" w-full bg-green-100 ">
+  
+    <h2 class=" font-bold text-2xl text-center w-full mx-auto">Our Impact</h2>
+ 
+   <div class=" py-6  flex flex-row justify-between items-center">
+     <div class="card bg-base-100 w-80 shadow-sm text-center px-2 mb-2">
+    <div class="card-body ">
+     <p class="font-bold text-2xl text-green-600">500K+</p>
+     <p>Trees Planted</p>
+    </div>
+  </div>
+ <div class="card bg-base-100 w-80 shadow-sm text-center px-2 mb-2">
+    <div class="card-body">
+     <p class="font-bold text-2xl text-green-600">120+</p>
+     <p>Communities Involved</p>
+    </div>
+  </div>
+ <div class="card bg-base-100 w-80 shadow-sm text-center px-2 mb-2">
+    <div class="card-body">
+     <p class="font-bold text-2xl text-green-600">30+</p>
+     <p>Countries Reached</p>
+    </div>
+  </div>
+   </div>
+</section>
+  <!--futter section-->
+  <section class="">
+   
+  <div class=" bg-green-700 flex flex-col justify-center  items-center ">
+       
+    <div class="flex items-center py-10">
+       <h1 class="font-bold text-2xl text-white">Plant a Tree Today</h1>
+    </div>
+   <div class=" flex-col lg:flex-row gap-10">
+    <div class="card bg-green-600 w- max-w-sm  shadow-2xl">
+      <div class="card-body">
+        <fieldset class="">
+          <input type="Email" class="input" placeholder="Your Name" />
+          <input type="password" class="input" placeholder="Your Email Address" />
+          <input type="password" class="input font-bold" placeholder="Number of Trees" />
+          <button class="btn btn-block bg-yellow-500 text-green-700 rounded-2xl mt-4">Donate Now</button>
+        </fieldset>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+<section class="bg-green-800">
+  <div class="text-center">
+    <p class="text-white">@ 2025 Green Earth. All Rights Reserved</p>
+  </div>
+</section>
+     <script src="./script.js"></script>
+</body>
+</html>
