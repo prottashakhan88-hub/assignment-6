@@ -2,7 +2,9 @@
   const plantsContainer = document.getElementById('plantsContainer')
   const treeContainer = document.getElementById('treeContainer')
   const yourcartContainer = document.getElementById('yourcartContainer')
-  
+  const addtocartbtn = document.getElementById('addtocartBtn')
+  const treecard = document.getElementById('treecard')
+
   const loadTreeBycategory = (categoryId) =>{
      console.log(categoryId)
      fetch (`https://openapi.programming-hero.com/api/category/${categoryId}`)
@@ -20,10 +22,10 @@
          const card = document.createElement("div");
          card.className = "bg-white rounded-xl shadow-md p-4";
          card.innerHTML = `
-               <img src="${tree.image}" alt=" ${tree.name}" class="rounded-xl py-5 h-48 w-full" />
+               <img src="${tree.image}" alt=" ${tree.name}" class="rounded-xl py-5 h-40 w-full" />
                  
-                    <div id="tree card" class="card-body items-center text-center">
-                      <h2 id="tree" class="card-title">${tree.name}</h2>
+                    <div id="tree card" class="card-body items-center text-center h-55">
+                      <h2 id="tree" class="card-title text-center">${tree.name}</h2>
                         <p>${tree.description}</p>
                         <div class="flex gap-30">
                         <p class="bg-green-200 rounded-2xl">${tree.category}</p>
@@ -31,13 +33,13 @@
                         </div>
                    </div>
                       <div class="m-5">
-                        <button class="btn bg-green-700 text-white btn-block rounded-3xl"> Add to Cart </button>
+                        <button class="btn bg-green-700 text-white btn-block rounded-full"> Add to Cart </button>
                       </div> `
                       treeContainer.appendChild(card)
       })
      }
 //  displayTree() 
-//  loadTreeBycategory()
+  // loadTreeBycategory()
 
 
   const loadCategories = () => {
@@ -82,24 +84,68 @@
         console.log(err)
       })
   };
-//   const displayTree =(tree) => {
-//    console.log(tree)
-//    plantsContainer.innerHTML += ``
 
-//      for (let tree of trees) {
-//       const btnDiv = document.createElement("div");
-//       btnDiv.innerHTML = ` 
-//       <button class="btn rounded-2xl bg-green-600 text-white items-center">
-//       <i class="fa-solid fa-book"></>tree </button>`
-//       plantsContainer.appendChild(btnDiv)
-//      }
-//   }
+ const loadPlantDatels = (Id)  =>{
+   
+   console.log()
+
+   fetch (`https://openapi.programming-hero.com/api/plant/${Id}`)
+   .then ((res) => res.json())
+   .then ((data) => {
+      console.log(data.Id)
+   })
+ } 
+ const displayPlant = (trees) => {
+    treeContainer.innerHTML = ""
+
+      trees.forEach(tree => {
+         const card = document.createElement("div");
+         card.className = "bg-white rounded-xl shadow-md p-4";
+         card.innerHTML = `
+               <img src="${tree.image}" alt=" ${tree.name}" class="rounded-xl py-5 h-40 w-full" />
+                 
+                    <div id="tree card" class="card-body items-center text-center h-55">
+                      <h2 id="tree" class="card-title text-center">${tree.name}</h2>
+                        <p>${tree.description}</p>
+                        <div class="flex gap-30">
+                        <p class="bg-green-200 rounded-2xl">${tree.category}</p>
+                         <span class="font-bold"><i class="fa-solid fa-bangladeshi-taka-sign"></i>${tree.price}</span>
+                        </div>
+                   </div>
+                      <div class="m-5">
+                        <button onclick="my_modal_5.showModal()" class="btn bg-green-700 text-white btn-block rounded-full"> Add to Cart </button>
+                      </div> `
+                      treeContainer.appendChild(card)
+      })
+ }
+
+
 loadAllTree()
 
 
 loadCategories()
+displayPlant()
 
 let total = 0
 const handleAddToCart = (treeName, treePrice) => {
    console.log(treeName, treePrice)
+   const yourcartContainer = document.getElementById("your_cart_container");
+   console.log(yourcartContainer);
+   const newDiv = document.createElement("div")
+   newDiv.innerHTML = ` <div id="yourcartContainer" class="col-span-2 bg-white">
+      <div id="yourcartContain" class=" p-5 rounded">
+        <h1 class="font-bold mb-5">Your Cart</h1>
+        <p class="font-bold">${tree.name}</p>
+        <p class="font-bold">${tree.price}</p>
+      </div>
+    </div>`
+
+
+
+   yourcartContainer.appendChild(newDiv);
+   total = total + Number(treePrice);
+   const totalprice = document.getElementById("total_price");
+   totalprice.innerText = total
+
 }
+handleAddToCart()
