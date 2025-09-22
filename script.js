@@ -4,7 +4,17 @@ const treeContainer = document.getElementById("treeContainer");
 const yourcartContainer = document.getElementById("yourcartContainer");
 const addtocartbtn = document.getElementById("addtocartBtn");
 const treecard = document.getElementById("treecard");
+const treeDetailsModal = document.getElementById("plantsDetailsModal")
+const modalContainer = document.getElementById ("modalContainer")
 
+const abc=()=>{
+       fetch("https://openapi.programming-hero.com/api/plants")
+    .then((res) => res.json())
+    .then((data) => {
+      console.log(data);
+      displayTree(data.plants);
+    })
+}
 const loadTreeBycategory = (categoryId) => {
   console.log(categoryId);
   fetch(`https://openapi.programming-hero.com/api/category/${categoryId}`)
@@ -24,7 +34,7 @@ const displayTree = (trees) => {
                <img src="${tree.image}" alt=" ${tree.name}" class="rounded-xl py-5 h-40 w-full" />
                  
                     <div id="tree card" class="card-body items-center text-center h-55">
-                      <h2 id="tree" class="card-title text-center">${tree.name}</h2>
+                      <h2 onclick="my_modal_5.showModal()" id="tree" class="card-title text-center">${tree.name}</h2>
                         <p>${tree.description}</p>
                         <div class="flex gap-30">
                         <p class="bg-green-200 rounded-2xl">${tree.category}</p>
@@ -32,7 +42,7 @@ const displayTree = (trees) => {
                         </div>
                    </div>
                       <div class="m-5">
-                        <button onclick="my_modal_5.showModal();handleAddToCart('${tree.name}', '${tree.price}')" class="btn bg-green-700 text-white btn-block rounded-full"> Add to Cart </button>
+                        <button onclick="handleAddToCart('${tree.name}', '${tree.price}')" class="btn bg-green-700 text-white btn-block rounded-full"> Add to Cart </button>
                       </div> `;
     treeContainer.appendChild(card);
   });
@@ -46,6 +56,8 @@ const loadCategories = () => {
     .then((data) => {
       console.log(data);
       const categories = data.categories;
+          plantsContainer.innerHTML += `
+                 <li onclick="abc()" class="hover:bg-green-700 ">All Trees</li>`;
       categories.forEach((cat) => {
         console.log(cat);
         plantsContainer.innerHTML += `
@@ -102,7 +114,7 @@ const displayPlant = (trees) => {
                <img src="${tree.image}" alt=" ${tree.name}" class="rounded-xl py-5 h-40 w-full" />
                  
                     <div id="tree card" class="card-body items-center text-center h-55">
-                      <h2 id="tree" class="card-title text-center">${tree.name}</h2>
+                      <h2 onclick="my_modal_5.showModal()" id="tree" class="card-title text-center">${tree.name}</h2>
                         <p>${tree.description}</p>
                         <div class="flex gap-30">
                         <p class="bg-green-200 rounded-2xl">${tree.category}</p>
@@ -110,7 +122,7 @@ const displayPlant = (trees) => {
                         </div>
                    </div>
                       <div class="m-5">
-                        <button onclick="my_modal_5.showModal();handleAddToCart('${tree.name}', '${tree.price}')" class="btn bg-green-700 text-white btn-block rounded-full"> Add to Cart </button>
+                        <button onclick="handleAddToCart('${tree.name}', '${tree.price}')" class="btn bg-green-700 text-white btn-block rounded-full"> Add to Cart </button>
                       </div> `;
     treeContainer.appendChild(card);
   });
@@ -119,7 +131,7 @@ const displayPlant = (trees) => {
 loadAllTree();
 
 loadCategories();
-// displayPlant();
+loadPlantDatels()
 
 let total = 0;
 const handleAddToCart = (treeName, treePrice) => {
