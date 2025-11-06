@@ -4,23 +4,21 @@ const treeContainer = document.getElementById("treeContainer");
 const yourcartContainer = document.getElementById("yourcartContainer");
 const addtocartbtn = document.getElementById("addtocartBtn");
 const treecard = document.getElementById("treecard");
-const treeDetailsModal = document.getElementById("plantsDetailsModal")
-const modalContainer = document.getElementById ("modalContainer")
 
-const abc=()=>{
-       fetch("https://openapi.programming-hero.com/api/plants")
+const modalContainer = document.getElementById("plantsDetailsModal");
+
+const abc = () => {
+  fetch("https://openapi.programming-hero.com/api/plants")
     .then((res) => res.json())
     .then((data) => {
-      console.log(data);
       displayTree(data.plants);
-    })
-}
+    });
+};
+
 const loadTreeBycategory = (categoryId) => {
-  console.log(categoryId);
   fetch(`https://openapi.programming-hero.com/api/category/${categoryId}`)
     .then((res) => res.json())
     .then((data) => {
-      console.log(data);
       displayTree(data.plants);
     });
 };
@@ -43,6 +41,7 @@ const handleAddToCart = (treeName, treePrice) => {
   const totalprice = document.getElementById("total_price");
   totalprice.innerText = total;
 };
+
 const removeCard = (treeName) => {
   const cartItems = document.querySelectorAll(".cart-item");
   cartItems.forEach((item) => {
@@ -59,125 +58,77 @@ const removeCard = (treeName) => {
 
 const displayTree = (trees) => {
   treeContainer.innerHTML = "";
-
   trees.forEach((tree) => {
     const card = document.createElement("div");
     card.className = "bg-white rounded-xl shadow-md p-4";
     card.innerHTML = `
-               <img src="${tree.image}" alt=" ${tree.name}" class="rounded-xl py-5 h-40 w-full" />
-                 
-                    <div id="tree card" class="card-body items-center text-center h-55">
-                      <h2 onclick="plantsDetailsModal.showModal()" id="tree" class="card-title text-center">${tree.name}</h2>
-                        <p>${tree.description}</p>
-                        <div class="flex gap-30">
-                        <p class="bg-green-200 rounded-2xl btn">${tree.category}</p>
-                        <span class="font-bold card-price"><i class="fa-solid fa-bangladeshi-taka-sign"></i>${tree.price}</span
-                        </div>
-                   </div>
-                      <div class="m-5">
-                        <button onclick="handleAddToCart('${tree.name}', '${tree.price}')" class="btn bg-green-700 text-white btn-block rounded-full"> Add to Cart </button>
-                      </div> `;
+      <img src="${tree.image}" alt="${tree.name}" class="rounded-xl py-5 h-48 w-full" />
+      <div onclick="loadplantsDetailsModal(${tree.id})" id="tree-card" class="card-body items-center text-center">
+        <h2 id="tree" class="card-title text-center">${tree.name}</h2>
+        <p>${tree.description}</p>
+        <div class="flex gap-30">
+          <p class="bg-green-200 rounded-2xl btn">${tree.category}</p>
+          <span class="font-bold card-price text-green-700 mt-2"><i class="fa-solid fa-bangladeshi-taka-sign"></i>${tree.price}</span>
+        </div>
+      </div>
+      <div class="m-5">
+        <button onclick="handleAddToCart('${tree.name}', '${tree.price}')" class="btn bg-green-700 text-white btn-block rounded-full">Add to Cart</button>
+      </div>`;
     treeContainer.appendChild(card);
   });
 };
-//  displayTree()
-// loadTreeBycategory()
+
+const displayModal = (plant) => {
+  console.log(plant)
+  const treeDetailsModal = document.getElementById("modal-box");
+  treeDetailsModal.innerHTML = `
+    <div class="p-6 bg-white rounded-xl shadow-md">
+      <img src="${plant.image}" alt="${plant.name}"
+       class="rounded-xl mb-4 w-full h-50 object-cover" />
+      <h2 class="text-2xl font-bold mb-2">${plant.name}</h2>
+      <p class="mb-2">${plant.description}</p>
+      <p class="font-semibold">Category: ${plant.category}</p>
+      <p class="font-bold mt-2 text-green-700"><i class="fa-solid fa-bangladeshi-taka-sign"></i>${plant.price}</p>
+      <form method="dialog">
+        <!-- if there is a button in form, it will close the modal -->
+        <button class="btn">Close</button>
+      </form>
+    </div>`;
+  modalContainer.showModal();
+};
 
 const loadCategories = () => {
   fetch(`https://openapi.programming-hero.com/api/categories`)
     .then((res) => res.json())
     .then((data) => {
-      console.log(data);
       const categories = data.categories;
-          plantsContainer.innerHTML += `
-                 <li onclick="abc()" class="hover:bg-green-700  btn items-center text-center"> All Trees</li>`;
+      plantsContainer.innerHTML += `
+        <li onclick="abc()" class="hover:bg-green-700 btn items-center text-center">All Trees</li>`;
       categories.forEach((cat) => {
-        console.log(cat);
         plantsContainer.innerHTML += `
-                 <li onclick="loadTreeBycategory('${cat.id}')" id="${cat.id}" class="hover:bg-green-700 btn grid grid-cols-1">${cat.category_name}</li> `;
+          <li onclick="loadTreeBycategory('${cat.id}')" id="${cat.id}" class="hover:bg-green-700 btn grid grid-cols-1">${cat.category_name}</li>`;
       });
-    })
-    .catch((err) => {
-      console.log(err);
     });
-
-  // categoriesContainer.addEventListener("click", (e) => {
-  //   const allLi = document.querySelectorAll("li");
-  //   allLi.forEach((li) => {
-  //     li.classList.remove("active");
-  //   });
-
-  //   if (e.target.localName === "li") {
-  //     // e.target.classList.add("active");
-  //     console.log(e.target);
-  //     //    (e.target.id);
-  //   }
-  // });
 };
-const loadAllTree = () => {
-  console.log();
 
+const loadAllTree = () => {
   fetch(`https://openapi.programming-hero.com/api/plants`)
     .then((res) => res.json())
     .then((data) => {
-      console.log(data.plants);
       displayTree(data.plants);
-    })
-    .catch((err) => {
-      console.log(err);
     });
 };
 
-const loadPlantsDetailsModal = (Id) => {
-  console.log();
-
+const loadplantsDetailsModal = (Id) => {
   fetch(`https://openapi.programming-hero.com/api/plant/${Id}`)
     .then((res) => res.json())
     .then((data) => {
-      console.log(data.Id);
+      displayModal(data.plants);
     });
-};
-const displayPlant = (trees) => {
-  treeContainer.innerHTML = "";
-
-  trees.forEach((tree) => {
-    const card = document.createElement("div");
-    card.className = "bg-white rounded-xl shadow-md p-4";
-    card.innerHTML = `
-               <img src="${tree.image}" alt=" ${tree.name}" class="rounded-xl py-5 h-40 w-full" />
-                 
-                    <div id="tree card" class="card-body items-center text-center h-55">
-                      <h2 onclick="loadplantsDetailsModal ()" id="tree" class="card-title text-center">${tree.name}</h2>
-                        <p>${tree.description}</p>
-                        <div class="flex gap-30">
-                        <p class="bg-green-200 rounded-2xl">${tree.category}</p>
-                         <span class="font-bold"><i class="fa-solid fa-bangladeshi-taka-sign"></i>${tree.price}</span>
-                        </div>
-                   </div>
-                      <div class="m-5">
-                        <button onclick="handleAddToCart('${tree.name}', '${tree.price}')" class="btn bg-green-700 text-white btn-block rounded-full"> Add to Cart </button>
-                      </div> `;
-    treeContainer.appendChild(card);
-  });
 };
 
 loadAllTree();
-
 loadCategories();
-loadPlantDatels()
 
 
-//  handleAddToCart();
-// const removeCard=(btn, event)=>{
-//   console.log(btn)
-//   return
-//   const tree = btn.parentNode;
-//   const treeName = tree.querySelector(".card-title").innerText; 
-//   const treePrice = Number(tree.querySelector(".card-price").innerText);
-//   card = card.filter((tree) => tree. treeName != treeName);
-//   total = total - treePrice 
 
-//  displayCard(card);
-//  displayTotal(total);
-
-// }
